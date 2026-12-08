@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+</title>ﻚﻟﺍﻮﻣﺃ ﺓﺭﺍﺩﺇ-  ﻲﺗﺎﻓﻭﺮﺼﻣ<title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f5f7fb;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#123c68,#087e91);padding:25px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:28px}
+header p{margin:0;color:#d5eaff}
+main{max-width:760px;margin:auto;padding:18px}
+.card{background:#1c2a3e;border:1px solid #30415a;border-radius:16px;padding:18px;margin-bottom:15px}
+input,select{width:100%;padding:13px;margin:7px 0;background:#101c2e;color:white;border:1px solid #40516b;border-radius:9px;font-size:15px}
+button{border:0;padding:12px 17px;border-radius:9px;background:#0788b9;color:white;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#35465e}
+.danger{background:#a93648;padding:8px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#253a54;border-radius:12px;padding:16px}
+.stat small{color:#b8cde4}
+.stat strong{display:block;font-size:23px;margin-top:10px}
+.green{color:#63dfa0}
+.red{color:#ff9292}
+.hidden{display:none!important}
+.muted{color:#a9bbd1}
+#message{color:#ffd47a;line-height:1.7}
+.transaction{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #35465a}
+.transaction:last-child{border:0}
+.amount{font-weight:bold;white-space:nowrap}
+footer{text-align:center;color:#8295ad;padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+</h1>ﻲﺗﺎﻓﻭﺮﺼﻣ<h1>💰 
+</p>ﺔﻃﺎﺴﺒﺑ ﻚﻟﺍﻮﻣﺃ ﺓﺭﺍﺩﺇ<p>
+</header>
+<main>
+<section class="card" id="auth">
+</h2>ﻝﻮﺧﺪﻟﺍ ﻞﻴﺠﺴﺗ<h2 id="authTitle">
+</p>ﺯﺎﻬﺟ ﻱﺃ ﻦﻣ ﻚﻟﺍﻮﻣﺃ ﺔﻌﺑﺎﺘﻤﻟ ﻚﺑﺎﺴﺣ ﻰﻟﺇ ﻞﺧﺩﺍ<p class="muted">
+" autocomplete="email">ﻲﻧﻭﺮﺘﻜﻟﻹﺍ ﺪﻳﺮﺒﻟﺍ<input id="email" type="email" placeholder="
+" autocomplete="current-password">ﺭﻭﺮﻤﻟﺍ ﺔﻤﻠﻛ<input id="password" type="password" placeholder="
+</button>ﻝﻮﺧﺩ<button id="loginBtn" onclick="login()">
+</button>ﺪﻳﺪﺟ ﺏﺎﺴﺣ ﺀﺎﺸﻧﺇ<button class="secondary" onclick="signup()">
+<p id="message"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center">
+</strong>ﻲﺗﺎﻓﻭﺮﺼﻣ<strong>
+</button>ﺝﻭﺮﺨﻟﺍ ﻞﻴﺠﺴﺗ<button class="secondary" onclick="logout()">
+</div>
+</p>ﻲﻟﺎﺤﻟﺍ ﻙﺪﻴﺻﺭ<p class="muted">
+</h1>ﻡ.ﺝ ٠<h1 id="balance">
+</p>ﺪﺣﺍﻭ ﻥﺎﻜﻣ ﻲﻓ ﻚﺗﺎﺑﺎﺴﺣ ﻞﻛ·  ﺮﻬﺸﻟﺍ ﺍﺬﻫ<p class="muted">
+</div>
+
+<div class="grid">
+<div class="stat">
+</small>ﻞﺧﺪﻟﺍ ﻲﻟﺎﻤﺟﺇ<small>↙ 
+</strong>ﻡ.ﺝ ٠<strong class="green" id="income">
+</div>
+<div class="stat">
+</small>ﺕﺎﻓﻭﺮﺼﻤﻟﺍ ﻲﻟﺎﻤﺟﺇ<small>↗ 
+</strong>ﻡ.ﺝ ٠<strong class="red" id="expenses">
+</div>
+</div>
+
+<div class="card" style="margin-top:15px">
+</h3>ﺓﺪﻳﺪﺟ ﺔﻴﻠﻤﻋ ﺔﻓﺎﺿﺇ<h3>＋ 
+<select id="type">
+</option>ﺪﻳﺪﺟ ﻞﺧﺩ<option value="income">
+</option>ﺪﻳﺪﺟ ﻑﻭﺮﺼﻣ<option value="expense">
+</select>
+">ﻱﺮﺼﻤﻟﺍ ﻪﻴﻨﺠﻟﺎﺑ ﻎﻠﺒﻤﻟﺍ01" placeholder=".01" step="0.<input id="amount" type="number" min="0
+)">ﻱﺭﺎﻴﺘﺧﺍ( ﺔﻴﻠﻤﻌﻟﺍ ﻒﺻﻭ<input id="note" type="text" maxlength="150" placeholder="
+</button>ﺔﻴﻠﻤﻌﻟﺍ ﻆﻔﺣ<button onclick="addTransaction()" id="addBtn">
+<p id="addMessage" class="muted"></p>
+</div>
+
+<div class="card">
+</h3>ﺔﻴﻟﺎﻤﻟﺍ ﻚﺘﻛﺮﺣ<h3>
+<div style="display:flex;justify-content:space-between">
+</strong>ﺕﺎﻴﻠﻤﻌﻟﺍ ﺮﺧﺁ<strong>
+</span>ﺕﺎﻴﻠﻤﻋ ٠<span class="muted" id="count">
+</div>
+</div>...ﻞﻴﻤﺤﺘﻟﺍ ﺭﺎﺟ<div id="transactions" class="muted" style="margin-top:12px">
+</div>
+</section>
+</main>
+</footer>ﻚﺑﺎﺴﺤﺑ ﺔﺻﺎﺧ ﻚﺗﺎﻧﺎﻴﺑ© 2026 -  ﻲﺗﺎﻓﻭﺮﺼﻣ<footer>
+
+<script>
+const URL = "https://lpsrmiynxoajeohumfuf.supabase.co";
+const KEY = "sb_publishable_npEm-qJB4MWRbDmVnAyKjQ_rC5PoNtO";
+const db = window.supabase.createClient(URL,KEY);
+let records = [];
+
+const money = n => Number(n).toLocaleString("ar-EG",{
+style:"currency",currency:"EGP",maximumFractionDigits:2
+});
+
+function msg(t){document.getElementById("message").textContent=t}
+function addMsg(t){document.getElementById("addMessage").textContent=t}
+
+async function login(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+");ﺭﻭﺮﻤﻟﺍ ﺔﻤﻠﻛﻭ ﻲﻧﻭﺮﺘﻜﻟﻹﺍ ﺪﻳﺮﺒﻟﺍ ﺐﺘﻛﺍif(!email||!password)return msg("
+");...ﻝﻮﺧﺪﻟﺍ ﻞﻴﺠﺴﺗ ﺭﺎﺟmsg("
+const {error}=await db.auth.signInWithPassword({email,password});
+if(error)return msg(error.message);
+await checkSession();
+}
+
+async function signup(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+");ﺭﻭﺮﻤﻟﺍ ﺔﻤﻠﻛﻭ ﻲﻧﻭﺮﺘﻜﻟﻹﺍ ﺪﻳﺮﺒﻟﺍ ﺐﺘﻛﺍif(!email||!password)return msg("
+");ﻞﻗﻷﺍ ﻰﻠﻋ ﻑﺮﺣﺃ6  ﻥﻮﻜﺗ ﻥﺃ ﺐﺠﻳ ﺭﻭﺮﻤﻟﺍ ﺔﻤﻠﻛlength<6)return msg(".if(password
+");...ﺏﺎﺴﺤﻟﺍ ﺀﺎﺸﻧﺇ ﺭﺎﺟmsg("
+const {data,error}=await db.auth.signUp({email,password});
+if(error)return msg(error.message);
+if(data.session){await checkSession()}
+")}.ﻝﻮﺧﺪﻟﺍ ﻞﺠﺳ ﻢﺛ ،ﺏﺎﺴﺤﻟﺍ ﺪﻴﻛﺄﺘﻟ ﻲﻧﻭﺮﺘﻜﻟﻹﺍ ﻙﺪﻳﺮﺑ ﺺﺤﻓﺍ .ﺏﺎﺴﺤﻟﺍ ﺀﺎﺸﻧﺇ ﻢﺗelse{msg("
+}
+
+async function logout(){
+await db.auth.signOut();
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("auth").classList.remove("hidden");
+}
+
+async function checkSession(){
+const {data}=await db.auth.getSession();
+if(data.session){
+document.getElementById("auth").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+await loadTransactions();
+}else{
+document.getElementById("auth").classList.remove("hidden");
+document.getElementById("dashboard").classList.add("hidden");
+}
+}
+
+async function loadTransactions(){
+const {data,error}=await db.from("transactions")
+.select("*").order("created_at",{ascending:false});
+message);return}.: "+errorﺕﺎﻴﻠﻤﻌﻟﺍ ﻞﻴﻤﺤﺗ ﺭﺬﻌﺗif(error){addMsg("
+records=data||[];
+render();
+}
+
+function render(){
+const now=new Date();
+const current=records.filter(r=>{
+const d=new Date(r.created_at);
+return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
+});
+const income=current.filter(r=>r.type==="income").reduce((s,r)=>s+Number(r.amount),0);
+const expenses=current.filter(r=>r.type==="expense").reduce((s,r)=>s+Number(r.amount),0);
+document.getElementById("income").textContent=money(income);
+document.getElementById("expenses").textContent=money(expenses);
+document.getElementById("balance").textContent=money(income-expenses);
+";ﺕﺎﻴﻠﻤﻋtoLocaleString("ar-EG")+" .length.textContent=records.getElementById("count").document
+const box=document.getElementById("transactions");
+";return}ﺕﺎﻴﻠﻤﻋ ﺶﻴﻔﻣ ﻪﺴﻟtextContent=".length){box.if(!records
+box.innerHTML="";
+records.forEach(r=>{
+const item=document.createElement("div");
+item.className="transaction";
+const info=document.createElement("div");
+const name=document.createElement("strong");
+");ﻒﺻﻭ ﻥﻭﺪﺑnote||".")+" · "+(rﻑﻭﺮﺼﻣ":"↗ ﻞﺧﺩtype==="income"?"↙ .textContent=(r.name
+const date=document.createElement("div");
+date.className="muted";
+date.style.fontSize="12px";
+date.textContent=new Date(r.created_at).toLocaleDateString("ar-EG");
+info.append(name,date);
+const right=document.createElement("div");
+right.style.textAlign="left";
+const amount=document.createElement("div");
+amount.className="amount "+(r.type==="income"?"green":"red");
+amount.textContent=(r.type==="income"?"+":"−")+money(r.amount);
+const del=document.createElement("button");
+del.className="danger";
+";ﻑﺬﺣtextContent=".del
+del.onclick=()=>deleteTransaction(r.id);
+right.append(amount,del);
+item.append(info,right);
+box.append(item);
+});
+}
+
+async function addTransaction(){
+const amount=Number(document.getElementById("amount").value);
+const type=document.getElementById("type").value;
+const note=document.getElementById("note").value.trim();
+");ﺎﺤﻴﺤﺻ ﺎﻐﻠﺒﻣ ﺐﺘﻛﺍisFinite(amount)||amount<=0)return addMsg(".if(!Number
+document.getElementById("addBtn").disabled=true;
+const {data:{user}}=await db.auth.getUser();
+")}ﻻﻭﺃ ﻝﻮﺧﺪﻟﺍ ﻞﺠﺳdisabled=false;return addMsg(".getElementById("addBtn").if(!user){document
+const {error}=await db.from("transactions").insert({
+user_id:user.id,type,amount,note
+});
+document.getElementById("addBtn").disabled=false;
+message);.: "+errorﺄﻄﺧ ﺙﺪﺣif(error)return addMsg("
+document.getElementById("amount").value="";
+document.getElementById("note").value="";
+✓"); ﺡﺎﺠﻨﺑ ﺔﻴﻠﻤﻌﻟﺍ ﻆﻔﺣ ﻢﺗaddMsg("
+await loadTransactions();
+}
+
+async function deleteTransaction(id){
+"))return;؟ﺔﻴﻠﻤﻌﻟﺍ ﻩﺬﻫ ﻑﺬﺣ ﺪﻳﺮﺗ ﻞﻫif(!confirm("
+const {error}=await db.from("transactions").delete().eq("id",id);
+message);return}.: "+errorﻑﺬﺤﻟﺍ ﺭﺬﻌﺗif(error){alert("
+await loadTransactions();
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+if(event==="SIGNED_OUT"){
+document.getElementById("auth").classList.remove("hidden");
+document.getElementById("dashboard").classList.add("hidden");
+}
+});
+checkSession();
+</script>
+</body>
+</html>
